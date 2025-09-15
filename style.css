@@ -1,0 +1,110 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Fundo gradiente + imagem */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  
+  /* Múltiplos backgrounds: gradiente semi-transparente + imagem */
+  background: 
+    linear-gradient(135deg, rgba(0, 119, 255, 0.6), rgba(0, 204, 102, 0.6)),
+    url('/sorocaba.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+/* Container central */
+.container {
+  max-width: 900px;
+  padding: 20px;
+}
+
+/* Título */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #32cd32;
+}
+.white { color: #fff; }
+.green { color: #00ff88; }
+
+/* Texto explicativo */
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* Botões */
+.buttons {
+  display: flex;
+  flex-direction: row;      /* Alinha horizontalmente */
+  justify-content: center;  /* Centraliza na horizontal */
+  gap: 15px;                /* Espaçamento entre os botões */
+  margin-bottom: 30px;
+}
+
+@media (max-width: 500px) {
+  .buttons {
+    flex-direction: column; /* Empilha em telas pequenas */
+    align-items: center;    /* Centraliza verticalmente os botões empilhados */
+  }
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  transition: opacity 0.3s;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn:hover {
+  opacity: 0.85;
+}
+.blue { background-color: #0056d6; }
+.green { background-color: #00aa55; }
+
+/* Preview da imagem */
+#preview {
+  margin: 20px 0;
+}
+#preview img {
+  max-width: 200px;
+  border-radius: 10px;
+  margin-top: 10px;
+  border: 2px solid #fff;
+}
+
+/* Passos */
+.steps {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.step {
+  flex: 1;
+  min-width: 200px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.step h2 {
+  color: #00ff88;
+  margin-bottom: 10px;
+}
+.step p {
+  font-size: 0.95rem;
+}
