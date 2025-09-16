@@ -10,10 +10,9 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, sans-serif;
+      font-family: 'Arial', sans-serif;
     }
 
-    /* Fundo gradiente + imagem */
     body {
       min-height: 100vh;
       display: flex;
@@ -28,45 +27,33 @@
       padding: 20px;
     }
 
-    /* Container central */
     .container {
-      max-width: 600px;
+      max-width: 650px;
       width: 100%;
-      background: rgba(0,0,0,0.6);
-      padding: 30px;
+      background:rgba(68, 68, 68, 0.4) ;
+      padding: 30px 40px;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 30px rgba(68, 68, 68, 0.4);
     }
 
-    /* Título */
     h1 {
       font-size: 2.5rem;
-      margin-bottom: 15px;
-      color: #32cd32;
+      margin-bottom: 10px;
+      color: #ffffff;
     }
-    .white { color: #fff; }
-    .green { color: #00ff88; }
 
-    /* Texto explicativo */
     .subtitle {
       font-size: 1.1rem;
       margin-bottom: 25px;
       line-height: 1.5;
     }
 
-    /* Botões */
     .buttons {
       display: flex;
-      flex-direction: row;
       justify-content: center;
       gap: 15px;
       margin-bottom: 20px;
-    }
-    @media (max-width: 500px) {
-      .buttons {
-        flex-direction: column;
-        align-items: center;
-      }
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -75,20 +62,17 @@
       font-weight: bold;
       text-decoration: none;
       color: white;
-      transition: opacity 0.3s;
+      transition: 0.3s;
       cursor: pointer;
-      display: inline-block;
       min-width: 180px;
+      display: inline-block;
     }
-    .btn:hover {
-      opacity: 0.85;
-    }
-    .blue { background-color: #0056d6; }
-    .green { background-color: #00aa55; }
-    .submit { background-color: #ff8c00; }
-    .submit:hover { background-color: #e07b00; }
+    .btn:hover { opacity: 0.85; }
+    .blue { background-color: #40E0D0; }
+    .green { background-color: #40E0D0; }
+    .submit { background-color: #40E0D0; }
+    .submit:hover { background-color: #40E0D0; }
 
-    /* Campo de descrição */
     .form-group {
       margin-bottom: 20px;
       text-align: left;
@@ -98,17 +82,17 @@
       display: block;
       margin-bottom: 5px;
     }
-    .form-group textarea {
+    .form-group textarea, 
+    .form-group select, 
+    .form-group input[type="text"] {
       width: 100%;
-      min-height: 80px;
       padding: 10px;
       border-radius: 10px;
       border: 1px solid #ccc;
-      resize: none;
       font-size: 1rem;
+      margin-top: 5px;
     }
 
-    /* Preview da imagem */
     #preview {
       margin: 20px 0;
     }
@@ -118,7 +102,6 @@
       border: 2px solid #fff;
     }
 
-    /* Passos */
     .steps {
       display: flex;
       justify-content: space-around;
@@ -140,24 +123,26 @@
     .step p {
       font-size: 0.95rem;
     }
+
+    /* Campo "Outro" escondido inicialmente */
+    #otherProblemGroup { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1><span class="white">Mobiliza</span><span class="white ">Urbis</span></h1>
+    <h1>MobilizaUrbis</h1>
     <p class="subtitle">
       Transforme sua cidade reportando problemas urbanos diretamente para a prefeitura. 
       Sua voz importa, sua cidade agradece.
     </p>
 
-    <!-- Formulário de envio -->
     <form id="reportForm">
+      <!-- Botões de foto -->
       <div class="buttons">
         <label class="btn blue">
           Selecionar Foto da Galeria/Arquivo
           <input type="file" id="uploadFile" accept="image/*" hidden>
         </label>
-
         <label class="btn green">
           Tirar Foto Agora
           <input type="file" id="cameraFile" accept="image/*" capture="environment" hidden>
@@ -166,8 +151,27 @@
 
       <div id="preview"></div>
 
+      <!-- Tipo de problema -->
       <div class="form-group">
-        <label for="description">Descrição do problema:</label>
+        <label for="problemType">Tipo de problema:</label>
+        <select id="problemType" required>
+          <option value="">Selecione...</option>
+          <option value="Buraco na via">Via com buraco.</option>
+          <option value="Problema de iluminação">Problema de iluminação.</option>
+          <option value="Falta de visibilidade no pare">Falta de visibilidade na parada obrigatória.</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+
+      <!-- Campo "Outro" que aparece apenas se selecionado -->
+      <div class="form-group" id="otherProblemGroup">
+        <label for="otherProblem">Descreva o problema:</label>
+        <input type="text" id="otherProblem" placeholder="Digite o tipo de problema">
+      </div>
+
+      <!-- Descrição -->
+      <div class="form-group">
+        <label for="description">Descrição detalhada:</label>
         <textarea id="description" name="description" placeholder="Descreva o problema..." required></textarea>
       </div>
 
@@ -196,6 +200,10 @@
     const preview = document.getElementById('preview');
     const form = document.getElementById('reportForm');
 
+    const problemType = document.getElementById('problemType');
+    const otherProblemGroup = document.getElementById('otherProblemGroup');
+    const otherProblem = document.getElementById('otherProblem');
+
     function previewImage(fileInput) {
       const file = fileInput.files[0];
       if (file) {
@@ -210,16 +218,32 @@
     uploadFile.addEventListener('change', () => previewImage(uploadFile));
     cameraFile.addEventListener('change', () => previewImage(cameraFile));
 
+    // Mostrar campo "Outro" apenas se selecionado
+    problemType.addEventListener('change', () => {
+      if (problemType.value === "Outro") {
+        otherProblemGroup.style.display = "block";
+        otherProblem.required = true;
+      } else {
+        otherProblemGroup.style.display = "none";
+        otherProblem.required = false;
+      }
+    });
+
     form.addEventListener('submit', e => {
       e.preventDefault();
+      let tipoProblema = problemType.value;
+      if (tipoProblema === "Outro") tipoProblema = otherProblem.value;
+
       const description = document.getElementById('description').value;
-      if (!description) {
-        alert("Por favor, descreva o problema.");
+      if (!description || !tipoProblema) {
+        alert("Por favor, preencha todos os campos.");
         return;
       }
-      alert("Problema enviado com sucesso!\nDescrição: " + description);
+
+      alert(`Problema enviado com sucesso!\nTipo: ${tipoProblema}\nDescrição: ${description}`);
       form.reset();
       preview.innerHTML = "";
+      otherProblemGroup.style.display = "none";
     });
   </script>
 </body>
